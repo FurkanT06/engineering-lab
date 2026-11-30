@@ -1,0 +1,12 @@
+.venv/
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.coverage
+benchmark-local.json

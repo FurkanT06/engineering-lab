@@ -1,4 +1,16 @@
-# SplitTrace & RetryScope · Engineering Lab
+# Engineering Lab
+
+Three inspectable portfolio tools for data integrity, historical reconstruction, and reliability analysis.
+
+## KnownThen · Python / SQL / FastAPI
+
+[**Open the KnownThen project →**](knownthen/README.md)
+
+KnownThen reconstructs historical feature values under source-declared knowledge cutoffs, compares them with retrospective event-time results, and explains late arrivals, corrections, and retractions. It includes an immutable SQLite ledger, data contracts and quarantine, revision-first SQL, a persistent API and local dashboard, a CLI, frozen replay manifests, an independent Python oracle, and a reproducible synthetic benchmark.
+
+The recorded workload checks 12,000 revisions and 600 output cells per mode against that oracle. [Source research](knownthen/docs/reverse-engineering.md), [raw measurements](knownthen/docs/benchmark.json), and [résumé/interview guidance](knownthen/docs/resume-and-interviews.md) make its claims reviewable. This is a separate local Python service; the Node/Worker application below does not host it.
+
+## SplitTrace & RetryScope · JavaScript
 
 Two inspectable engineering tools with a shared interactive workbench, real command-line interfaces, stateless HTTP APIs, deterministic reports, and automated checks.
 
