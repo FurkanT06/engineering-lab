@@ -10,3 +10,6 @@ build/
 dist/
 .coverage
 benchmark-local.json
+benchmark-local.md
+benchmark-ci.json
+benchmark-ci.md

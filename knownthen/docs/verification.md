@@ -38,7 +38,17 @@ Browser visual and click-through verification could not be completed in this wor
 
 ## CI
 
-The repository includes [KnownThen checks](../../.github/workflows/knownthen.yml): Python 3.11 and 3.12, dependency constraints, the full suite, JavaScript syntax, and a small independently checked benchmark. Each matrix job preserves its benchmark JSON as a workflow artifact. Workflow execution results are recorded after publication.
+The repository includes [KnownThen checks](../../.github/workflows/knownthen.yml): Python 3.11 and 3.12, dependency constraints, the full suite, JavaScript syntax, and a small independently checked benchmark. Each matrix job preserves its benchmark JSON as a workflow artifact.
+
+Verified source commit: [`71defc99c7a8bd8c555b3e488201301f96e9d175`](https://github.com/FurkanT06/engineering-lab/commit/71defc99c7a8bd8c555b3e488201301f96e9d175). All 38 uploaded file blob hashes were checked against the staged local files with zero mismatches.
+
+| Workflow / job | Observed result |
+| --- | --- |
+| [KnownThen checks — Python 3.11](https://github.com/FurkanT06/engineering-lab/actions/runs/46505548349/job/142154699207) | 74 tests passed in 4.068 s; constrained installation, JavaScript syntax, independent-oracle benchmark, and artifact upload passed. |
+| [KnownThen checks — Python 3.12](https://github.com/FurkanT06/engineering-lab/actions/runs/46505548349/job/142154698548) | 74 tests passed in 4.230 s; constrained installation, JavaScript syntax, independent-oracle benchmark, and artifact upload passed. |
+| [Existing Engineering checks](https://github.com/FurkanT06/engineering-lab/actions/runs/46505548377) | Existing JavaScript tests, build, artifact validation, and benchmark all passed. |
+
+Both benchmark artifacts were confirmed present, with 14-day retention. The source and versioned local benchmark remain in the repository after those transient workflow artifacts expire. The follow-up documentation commit records these results without changing the tested Python/SQL implementation.
 
 ## Review fixes included
 

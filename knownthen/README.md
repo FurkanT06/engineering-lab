@@ -93,6 +93,8 @@ Resolving revisions after the event/window filters can bring a superseded value 
 
 ## Measured evidence
 
+**All 74 automated tests passed locally and in [GitHub Actions on Python 3.11 and 3.12](https://github.com/FurkanT06/engineering-lab/actions/runs/46505548349).** The repository's existing JavaScript tests, build, validation, and benchmark also passed for the same source commit.
+
 The default benchmark uses **12,000 revision rows, 6,000 logical records, two sources, 200 decision requests, and three feature specifications**. It verifies the original generated inputs against a separate Python reference in both modes, including all warmup and measured reports, then verifies both frozen replays.
 
 | Measurement | Recorded local result |
