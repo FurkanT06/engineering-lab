@@ -13,7 +13,7 @@ The combined `npm test` suite contains **48 passing tests**:
 | HTTP adapter | 8 | Engine parity, repaired identity preservation, versioned replay, invalid input, actual body-size limit, content types, methods, static route dispatch |
 | CLI | 3 | Real files, quality-gate exits, version checks, linked-output protection, exact input preservation, replay round trips |
 
-Tests ran on Node v24.22.3, Linux x64. The package declares Node 22+ based on its APIs; a separate Node 22, macOS, or Windows run was not performed. The GitHub workflow is supplied but was not run on GitHub during this work.
+Local tests ran on Node v24.22.3, Linux x64. GitHub Actions subsequently passed all 48 tests on Node v22.23.5, Ubuntu, for [commit 03bbe40](https://github.com/FurkanT06/engineering-lab/commit/03bbe406e820a3d235a24bc37b926e5ec7e17072). The [successful run](https://github.com/FurkanT06/engineering-lab/actions/runs/46463105891) also passed dependency installation, build, artifact validation, and benchmarks. macOS and Windows execution remain unverified.
 
 `npm run validate` imports the actual bundled ESM Worker, checks its default `fetch` export, serves the embedded application assets, verifies a source download and fingerprint, and executes a real engine through the bundled API adapter. Browser JavaScript was separately checked with `node --check`.
 

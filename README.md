@@ -88,4 +88,4 @@ The hosted artifact is a standard Worker ES module exporting `fetch`. A Node ada
 
 This implementation was created with AI assistance. Keep that provenance honest and describe only contributions and measurements you can explain. It has not received an independent production security audit, been deployed to process customer data, or accumulated external usage. The tools deliberately make assumptions and limitations visible so claims remain inspectable.
 
-The source is private/unlicensed by default. Choose an appropriate license before distributing it as an open-source project. The supplied workflow file is ready for a GitHub repository but its presence is not evidence that GitHub CI has run.
+The source is private/unlicensed by default. Choose an appropriate license before distributing it as an open-source project. [GitHub Actions passed](https://github.com/FurkanT06/engineering-lab/actions/runs/46463105891) tests, build, artifact validation, and benchmarks on Node 22.23.5 for the initial uploaded source commit. See the verification report for the exact evidence and platform limits.
