@@ -1,0 +1,20 @@
+{
+  "name": "splittrace-retryscope-engineering-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Inspectable dataset split repair and bounded retry-workflow verification.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs --production",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "check": "npm test && npm run build && npm run validate"
+  },
+  "bin": { "engineering-lab": "cli/lab.mjs" },
+  "devDependencies": { "esbuild": "0.25.5" },
+  "license": "UNLICENSED"
+}

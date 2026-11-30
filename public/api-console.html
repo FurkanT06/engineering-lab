@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <title>API console · Engineering Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/api-console.css">
+  <script type="module" src="/api-console.mjs"></script>
+</head>
+<body class="api-console">
+  <a class="skip-link" href="#console-main">Skip to request editor</a>
+  <header class="console-header">
+    <a class="console-brand" href="/#overview"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 8h14M9 16h14M9 24h14M9 8v16"/><circle cx="9" cy="8" r="3"/><circle cx="23" cy="16" r="3"/><circle cx="9" cy="24" r="3"/></svg></span><strong>Engineering Lab</strong><span class="header-separator" aria-hidden="true">/</span><span>API console</span></a>
+    <nav aria-label="Console navigation"><a href="/#splittrace">← Workbenches</a><a href="/#guide">Method & guide</a></nav>
+  </header>
+  <main id="console-main" tabindex="-1">
+    <div class="page-heading"><div><p class="eyebrow">DEVELOPER WORKBENCH</p><h1>API console<span class="title-dot">.</span></h1><p class="page-description">Send a JSON request and inspect the actual HTTP response.</p></div><a class="button secondary" href="/docs/api.md" target="_blank" rel="noopener">API contract ↗</a></div>
+    <div class="notice subtle"><span class="notice-symbol" aria-hidden="true">i</span><p><strong>Send request</strong> submits the editor contents to this deployment. Nothing is sent automatically, and this console does not persist requests. The examples use synthetic data or an abstract retry model.</p></div>
+    <noscript><div class="notice error">JavaScript is required for the console. The API contract and curl instructions remain available below.</div></noscript>
+    <div class="console-grid">
+      <section class="panel request-panel" aria-labelledby="request-title">
+        <div class="panel-heading"><h2 id="request-title">Request</h2><span class="pill neutral">application/json</span></div>
+        <form id="api-request-form" novalidate>
+          <label class="field-label" for="api-endpoint">Endpoint</label>
+          <div class="endpoint-row"><span class="method-chip">POST</span><select id="api-endpoint"><option value="/api/split/audit">/api/split/audit</option><option value="/api/split/repair">/api/split/repair</option><option value="/api/retry/explore">/api/retry/explore</option><option value="/api/retry/replay">/api/retry/replay</option></select></div>
+          <p id="endpoint-description" class="endpoint-description"></p>
+          <p class="request-schema"><strong>Body</strong> <code id="request-schema"></code></p>
+          <div class="editor-heading"><label for="api-request-body">JSON body</label><div><button class="text-button" type="button" id="api-load-example">Load example</button><span aria-hidden="true">·</span><button class="text-button" type="button" id="api-format-json">Format JSON</button></div></div>
+          <textarea id="api-request-body" spellcheck="false" rows="20" aria-describedby="request-help request-origin"></textarea>
+          <div class="request-footer"><p id="request-help">Raw JSON is sent as shown. Maximum body: <strong>2 MiB</strong>.</p><span id="request-size"></span></div>
+          <p id="request-origin" class="field-help"></p>
+          <div class="notice error" id="api-client-error" role="alert" hidden></div>
+          <div class="result-action-row"><button class="button primary" id="api-send" type="submit"><span class="button-label">Send request</span><span aria-hidden="true">→</span></button><button class="button quiet" id="api-download-request" type="button">Download request JSON ↓</button><button class="text-button" id="api-cancel" type="button" hidden>Cancel</button></div>
+        </form>
+      </section>
+      <section class="panel response-panel" id="api-response-region" aria-labelledby="response-title" aria-busy="false">
+        <div class="panel-heading"><h2 id="response-title">Response</h2><span class="pill neutral" id="response-status">Not sent</span></div>
+        <div class="response-metadata"><div><span>HTTP status</span><strong id="http-status">—</strong></div><div><span>Observed round trip</span><strong id="http-duration">—</strong></div><div><span>Body received</span><strong id="http-size">—</strong></div></div>
+        <p class="response-route" id="response-route">Choose an endpoint, review the body, then send a request.</p>
+        <p class="response-stale" id="response-stale" hidden>The response belongs to an earlier editor version. Send again to refresh it.</p>
+        <p id="api-live-status" class="live-status" role="status" aria-live="polite"></p>
+        <div class="response-empty" id="response-empty"><span aria-hidden="true">{ }</span><h3>The response will appear here.</h3><p>Successful results and server errors are displayed as returned.</p></div>
+        <pre id="api-response-body" tabindex="0" aria-label="Response body" hidden></pre>
+        <p class="response-footnote">Round trip includes this browser’s request, network transfer and response reading. One request is not a performance benchmark.</p>
+      </section>
+    </div>
+    <section class="console-reference" aria-labelledby="reference-title"><div class="section-heading"><p class="eyebrow">USE THE SAME CONTRACT ELSEWHERE</p><h2 id="reference-title">curl, CLI & documentation</h2></div><div class="reference-grid">
+      <article class="panel reference-panel"><h3>Call a local server</h3><p>Save the editor body as <code>request.json</code>, start the local server, then use this endpoint:</p><pre id="curl-example">curl --request POST 'http://localhost:3000/api/split/audit' \
+  --header 'Content-Type: application/json' \
+  --data-binary @request.json</pre><p>Run <code>npm ci</code>, <code>npm run build</code> and <code>npm start</code> in the downloaded source. A hosted Site follows its audience settings and may require an authenticated session.</p><a href="/docs/api.md" target="_blank" rel="noopener">Read the HTTP contract ↗</a></article>
+      <article class="panel reference-panel"><h3>Run the CLI locally</h3><p>The CLI uses local files and the same engines. Requires Node.js 22 or later.</p><pre id="cli-example">node cli/lab.mjs split audit dataset.csv --output audit.json</pre><p>Use <code>node cli/lab.mjs --help</code> for all commands and exit-code options.</p><a href="/downloads/engineering-lab-source.tar.gz" download>Download source and CLI ↓</a></article>
+      <article class="panel reference-panel"><h3>Inspect the definitions</h3><ul class="console-links"><li><a href="/docs/splittrace.md" target="_blank" rel="noopener">SplitTrace rules and repair method ↗</a></li><li><a href="/docs/retryscope.md" target="_blank" rel="noopener">RetryScope state model and bounds ↗</a></li><li><a href="/api" target="_blank" rel="noopener">Raw API metadata ↗</a></li><li><a href="/api/health" target="_blank" rel="noopener">Version and source fingerprint ↗</a></li></ul><p>Replay requires the original <code>version</code>, <code>options</code> and <code>trace</code>. Engine validation limits also apply within the 2 MiB HTTP body cap.</p></article>
+    </div></section>
+  </main>
+  <footer class="console-footer"><a href="/#overview">Engineering Lab</a><span>Requests are held only in this page’s memory.</span><a href="/docs/api.md" target="_blank" rel="noopener">API documentation ↗</a></footer>
+</body>
+</html>

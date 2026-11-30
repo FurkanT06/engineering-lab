@@ -1,0 +1,290 @@
+[
+  {
+    "id": "r01",
+    "text": "I will explain what happened when the time is right.",
+    "split": "train",
+    "label": "vague_candidate",
+    "author": "ava",
+    "thread": "t01",
+    "locked": false
+  },
+  {
+    "id": "r02",
+    "text": "  I WILL explain what happened when the time is right.  ",
+    "split": "test",
+    "label": "vague_candidate",
+    "author": "ben",
+    "thread": "t02",
+    "locked": false
+  },
+  {
+    "id": "r03",
+    "text": "I will explain what happened when the time is right tomorrow.",
+    "split": "validation",
+    "label": "vague_candidate",
+    "author": "cara",
+    "thread": "t03",
+    "locked": false
+  },
+  {
+    "id": "r04",
+    "text": "Our cabin booking includes breakfast and a kayak rental.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "cara",
+    "thread": "cabin-plan",
+    "locked": false
+  },
+  {
+    "id": "r05",
+    "text": "We leave for the lake at noon on Saturday.",
+    "split": "test",
+    "label": "not_vague",
+    "author": "dev",
+    "thread": "cabin-plan",
+    "locked": false
+  },
+  {
+    "id": "r06",
+    "text": "The workshop begins at 09:00 on Friday in Room 12.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "erin",
+    "thread": "t06",
+    "locked": true
+  },
+  {
+    "id": "r07",
+    "text": "THE WORKSHOP begins at 09:00 on Friday in Room 12.",
+    "split": "test",
+    "label": "not_vague",
+    "author": "fred",
+    "thread": "t07",
+    "locked": false
+  },
+  {
+    "id": "r08",
+    "text": "Bring a laptop with the sample repository downloaded.",
+    "split": "validation",
+    "label": "not_vague",
+    "author": "fred",
+    "thread": "t08",
+    "locked": false
+  },
+  {
+    "id": "r09",
+    "text": "A small green robot sorted six boxes before lunch.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "robot-keeper",
+    "thread": "t09",
+    "locked": true
+  },
+  {
+    "id": "r10",
+    "text": "There is something about that conversation I cannot share yet.",
+    "split": "validation",
+    "label": "vague_candidate",
+    "author": "robot-keeper",
+    "thread": "locked-bridge",
+    "locked": false
+  },
+  {
+    "id": "r11",
+    "text": "The interview is scheduled for Tuesday at 14:00.",
+    "split": "test",
+    "label": "not_vague",
+    "author": "gia",
+    "thread": "locked-bridge",
+    "locked": true
+  },
+  {
+    "id": "r12",
+    "text": "Our team shipped version 2.4 with export support today.",
+    "split": "test",
+    "label": "not_vague",
+    "author": "hana",
+    "thread": "t12",
+    "locked": true
+  },
+  {
+    "id": "r13",
+    "text": "Some people really showed who they are this week.",
+    "split": "train",
+    "label": "vague_candidate",
+    "author": "ian",
+    "thread": "t13",
+    "locked": false
+  },
+  {
+    "id": "r14",
+    "text": "I watered the balcony tomatoes twice during the heatwave.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "jules",
+    "thread": "t14",
+    "locked": false
+  },
+  {
+    "id": "r15",
+    "text": "You will understand why I disappeared eventually.",
+    "split": "test",
+    "label": "vague_candidate",
+    "author": "jules",
+    "thread": "t15",
+    "locked": false
+  },
+  {
+    "id": "r16",
+    "text": "The museum closes at five on public holidays.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "kai",
+    "thread": "t16",
+    "locked": false
+  },
+  {
+    "id": "r17",
+    "text": "A few changes are coming, and that is all I can say.",
+    "split": "validation",
+    "label": "vague_candidate",
+    "author": "lee",
+    "thread": "t17",
+    "locked": false
+  },
+  {
+    "id": "r18",
+    "text": "That explains a lot.",
+    "split": "train",
+    "label": "uncertain",
+    "author": "mo",
+    "thread": "t18",
+    "locked": false
+  },
+  {
+    "id": "r19",
+    "text": "That explains a lot.",
+    "split": "test",
+    "label": "vague_candidate",
+    "author": "noor",
+    "thread": "t19",
+    "locked": false
+  },
+  {
+    "id": "r20",
+    "text": "Nadia won the university chess final in forty moves.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "oli",
+    "thread": "t20",
+    "locked": false
+  },
+  {
+    "id": "r21",
+    "text": "Funny how silence can answer the biggest questions.",
+    "split": "validation",
+    "label": "vague_candidate",
+    "author": "pia",
+    "thread": "t21",
+    "locked": false
+  },
+  {
+    "id": "r22",
+    "text": "The new library branch opens on May 12 at 10:00.",
+    "split": "test",
+    "label": "not_vague",
+    "author": "quinn",
+    "thread": "t22",
+    "locked": false
+  },
+  {
+    "id": "r23",
+    "text": "There are reasons I stopped replying, but never mind.",
+    "split": "train",
+    "label": "vague_candidate",
+    "author": "rae",
+    "thread": "t23",
+    "locked": false
+  },
+  {
+    "id": "r24",
+    "text": "The blue bicycle needs a replacement rear brake cable.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "sam",
+    "thread": "t24",
+    "locked": false
+  },
+  {
+    "id": "r25",
+    "text": "Nobody is ready for what happens next.",
+    "split": "test",
+    "label": "vague_candidate",
+    "author": "toni",
+    "thread": "t25",
+    "locked": false
+  },
+  {
+    "id": "r26",
+    "text": "I submitted my robotics assignment through the course portal.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "uma",
+    "thread": "t26",
+    "locked": false
+  },
+  {
+    "id": "r27",
+    "text": "Maybe one day the entire story will make sense.",
+    "split": "validation",
+    "label": "vague_candidate",
+    "author": "vic",
+    "thread": "t27",
+    "locked": false
+  },
+  {
+    "id": "r28",
+    "text": "The bakery sells walnut bread every Wednesday morning.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "will",
+    "thread": "t28",
+    "locked": false
+  },
+  {
+    "id": "r29",
+    "text": "The next chapter is closer than you think.",
+    "split": "train",
+    "label": "vague_candidate",
+    "author": "xiu",
+    "thread": "t29",
+    "locked": false
+  },
+  {
+    "id": "r30",
+    "text": "We measured a median request latency of 42 milliseconds locally.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "yara",
+    "thread": "t30",
+    "locked": false
+  },
+  {
+    "id": "r31",
+    "text": "You know exactly what this means.",
+    "split": "test",
+    "label": "uncertain",
+    "author": "zed",
+    "thread": "t31",
+    "locked": false
+  },
+  {
+    "id": "r32",
+    "text": "The train to Brighton departs from platform seven.",
+    "split": "train",
+    "label": "not_vague",
+    "author": "ada",
+    "thread": "t32",
+    "locked": false
+  }
+]

@@ -1,0 +1,212 @@
+{
+  "measuredAt": "2026-11-30T15:04:27.476Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+  },
+  "methodology": "One warmup, five sequential in-process samples per case; median/min/max wall-clock duration. Synthetic data only. No network latency, throughput, production reliability, model accuracy, or hiring outcome is measured. Run times depend on hardware and load.",
+  "syntheticGenerator": {
+    "seed": "0x51a7",
+    "records": 500,
+    "duplicatePairs": 250,
+    "tokensPerText": 16,
+    "splitAssignment": "index mod 3"
+  },
+  "results": [
+    {
+      "project": "SplitTrace",
+      "name": "synthetic-demo",
+      "operation": "audit",
+      "inputRecords": 32,
+      "medianMs": 3.161,
+      "minMs": 2.054,
+      "maxMs": 6.129,
+      "samples": 5,
+      "summary": {
+        "records": 32,
+        "components": 22,
+        "leakingComponents": 5,
+        "leakingRecords": 15,
+        "exactPairs": 3,
+        "nearPairs": 2,
+        "groupPairs": 6,
+        "conflicts": 1
+      }
+    },
+    {
+      "project": "SplitTrace",
+      "name": "synthetic-demo",
+      "operation": "repair",
+      "inputRecords": 32,
+      "medianMs": 0.942,
+      "minMs": 0.838,
+      "maxMs": 1.238,
+      "samples": 5,
+      "summary": {
+        "changedRecords": 16,
+        "unresolvedComponents": 1
+      },
+      "after": {
+        "records": 32,
+        "components": 22,
+        "leakingComponents": 1,
+        "leakingRecords": 3,
+        "exactPairs": 3,
+        "nearPairs": 2,
+        "groupPairs": 6,
+        "conflicts": 1
+      }
+    },
+    {
+      "project": "SplitTrace",
+      "name": "synthetic-500-pairs",
+      "operation": "audit",
+      "inputRecords": 500,
+      "medianMs": 36.628,
+      "minMs": 22.417,
+      "maxMs": 55.936,
+      "samples": 5,
+      "summary": {
+        "records": 500,
+        "components": 250,
+        "leakingComponents": 250,
+        "leakingRecords": 500,
+        "exactPairs": 250,
+        "nearPairs": 0,
+        "groupPairs": 0,
+        "conflicts": 0
+      }
+    },
+    {
+      "project": "SplitTrace",
+      "name": "synthetic-500-pairs",
+      "operation": "repair",
+      "inputRecords": 500,
+      "medianMs": 64.161,
+      "minMs": 54.146,
+      "maxMs": 147.741,
+      "samples": 5,
+      "summary": {
+        "changedRecords": 333,
+        "unresolvedComponents": 0
+      },
+      "after": {
+        "records": 500,
+        "components": 250,
+        "leakingComponents": 0,
+        "leakingRecords": 0,
+        "exactPairs": 250,
+        "nearPairs": 0,
+        "groupPairs": 0,
+        "conflicts": 0
+      }
+    },
+    {
+      "project": "RetryScope",
+      "policy": "naive",
+      "medianMs": 0.099,
+      "minMs": 0.067,
+      "maxMs": 0.197,
+      "samples": 5,
+      "status": "counterexample",
+      "summary": {
+        "statesExplored": 11,
+        "uniqueStatesVisited": 22,
+        "transitionsExplored": 28,
+        "maxDepthReached": 4,
+        "effects": 2,
+        "traceLength": 4,
+        "traceKind": "shortest-counterexample"
+      },
+      "proofScope": {
+        "invariant": "at-most-one-external-effect",
+        "definition": "effects <= 1 for the single logical operation",
+        "method": "breadth-first search with exact labeled-state deduplication",
+        "requests": 2,
+        "maxCrashes": 1,
+        "maxDepth": 14,
+        "maxStates": 12000,
+        "completeWithinBounds": false,
+        "stateSpaceExhausted": false,
+        "depthBoundaryStates": 0,
+        "shortestCounterexample": true,
+        "stoppedBecause": "invariant-violation",
+        "statement": "Breadth-first search found a shortest violating execution in this model.",
+        "livenessChecked": false
+      },
+      "frontierRemaining": 12
+    },
+    {
+      "project": "RetryScope",
+      "policy": "local-key",
+      "medianMs": 0.099,
+      "minMs": 0.077,
+      "maxMs": 0.25,
+      "samples": 5,
+      "status": "counterexample",
+      "summary": {
+        "statesExplored": 20,
+        "uniqueStatesVisited": 23,
+        "transitionsExplored": 23,
+        "maxDepthReached": 6,
+        "effects": 2,
+        "traceLength": 6,
+        "traceKind": "shortest-counterexample"
+      },
+      "proofScope": {
+        "invariant": "at-most-one-external-effect",
+        "definition": "effects <= 1 for the single logical operation",
+        "method": "breadth-first search with exact labeled-state deduplication",
+        "requests": 2,
+        "maxCrashes": 1,
+        "maxDepth": 14,
+        "maxStates": 12000,
+        "completeWithinBounds": false,
+        "stateSpaceExhausted": false,
+        "depthBoundaryStates": 0,
+        "shortestCounterexample": true,
+        "stoppedBecause": "invariant-violation",
+        "statement": "Breadth-first search found a shortest violating execution in this model.",
+        "livenessChecked": false
+      },
+      "frontierRemaining": 4
+    },
+    {
+      "project": "RetryScope",
+      "policy": "provider-key",
+      "medianMs": 0.209,
+      "minMs": 0.106,
+      "maxMs": 0.593,
+      "samples": 5,
+      "status": "bounded-safe",
+      "summary": {
+        "statesExplored": 33,
+        "uniqueStatesVisited": 33,
+        "transitionsExplored": 32,
+        "maxDepthReached": 8,
+        "effects": 1,
+        "traceLength": 8,
+        "traceKind": "representative-execution"
+      },
+      "proofScope": {
+        "invariant": "at-most-one-external-effect",
+        "definition": "effects <= 1 for the single logical operation",
+        "method": "breadth-first search with exact labeled-state deduplication",
+        "requests": 2,
+        "maxCrashes": 1,
+        "maxDepth": 14,
+        "maxStates": 12000,
+        "completeWithinBounds": true,
+        "stateSpaceExhausted": true,
+        "depthBoundaryStates": 0,
+        "shortestCounterexample": false,
+        "stoppedBecause": "model-exhausted",
+        "statement": "All reachable states of this finite model were checked under the declared delivery and crash bounds.",
+        "livenessChecked": false
+      },
+      "frontierRemaining": 0
+    }
+  ]
+}

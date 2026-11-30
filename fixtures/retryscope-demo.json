@@ -1,0 +1,842 @@
+{
+  "version": "1.0.0",
+  "description": "Deterministic synthetic RetryScope model executions, not production observations.",
+  "scenarios": [
+    {
+      "id": "concurrent-checks",
+      "label": "Two deliveries, no crash",
+      "description": "Concurrent check-then-act workers can both apply the same operation before either acknowledges it.",
+      "options": {
+        "policy": "naive",
+        "requests": 2,
+        "maxDepth": 14,
+        "maxStates": 12000,
+        "maxCrashes": 0
+      },
+      "expectedStatus": "counterexample",
+      "result": {
+        "version": "1.0.0",
+        "options": {
+          "policy": "naive",
+          "requests": 2,
+          "maxDepth": 14,
+          "maxStates": 12000,
+          "maxCrashes": 0
+        },
+        "policy": "naive",
+        "label": "Check, then act",
+        "status": "counterexample",
+        "summary": {
+          "statesExplored": 8,
+          "uniqueStatesVisited": 12,
+          "transitionsExplored": 15,
+          "maxDepthReached": 4,
+          "effects": 2,
+          "traceLength": 4,
+          "traceKind": "shortest-counterexample"
+        },
+        "trace": [
+          {
+            "step": 0,
+            "actor": "system",
+            "action": "initial",
+            "description": "Duplicate deliveries share one logical operation. Local and provider stores start empty.",
+            "state": {
+              "effects": 0,
+              "externalCalls": 0,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "ready",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 1,
+            "actor": "delivery-1",
+            "action": "delivery-1:check",
+            "description": "Read an incomplete local operation. This check does not reserve the right to apply it.",
+            "state": {
+              "effects": 0,
+              "externalCalls": 0,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "calling",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "actor": "delivery-1",
+            "action": "delivery-1:apply",
+            "description": "Provider applies an external effect without a provider idempotency key. The local acknowledgement is still absent.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 3,
+            "actor": "delivery-2",
+            "action": "delivery-2:check",
+            "description": "Read an incomplete local operation. This check does not reserve the right to apply it.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "calling",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "actor": "delivery-2",
+            "action": "delivery-2:apply",
+            "description": "Provider applies an external effect without a provider idempotency key. The local acknowledgement is still absent.",
+            "state": {
+              "effects": 2,
+              "externalCalls": 2,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "acknowledging",
+                  "retries": 0
+                }
+              ]
+            }
+          }
+        ],
+        "violations": [
+          {
+            "invariant": "at-most-one-external-effect",
+            "message": "One logical operation applied 2 external effects; the invariant permits at most one."
+          }
+        ],
+        "assumptions": [
+          "2 deliveries refer to one operation with the same payload and shared key operation-1.",
+          "Each transition is atomic; the scheduler explores every enabled interleaving without assuming fairness.",
+          "Local reservation/acknowledgement and the provider ledger are durable, linearizable stores; actors are fail-stop.",
+          "A pending local intent has one owner. Other deliveries wait, and only that owner may restart it; no lease expiry or owner takeover is modeled.",
+          "There are at most 0 total worker crashes. Each crashed delivery can restart once per crash; no independent redelivery source is modeled.",
+          "The external provider applies every call; local bookkeeping cannot roll back an external effect."
+        ],
+        "limitations": [
+          "This is a synthetic finite model, not a test of a payment API or a production service.",
+          "The invariant is at most one external effect. Eventual completion, delivery fairness, and exactly-once execution are not proved.",
+          "Network partitions, delayed in-flight calls, failed storage writes, corruption, timeouts, leases, key expiry, payload conflicts, and provider failures are not modeled.",
+          "A representative safe trace is illustrative; the verdict comes from state-space enumeration, not from that one trace.",
+          "Breadth-first search found a shortest violating execution in this model."
+        ],
+        "frontierRemaining": 5,
+        "proofScope": {
+          "invariant": "at-most-one-external-effect",
+          "definition": "effects <= 1 for the single logical operation",
+          "method": "breadth-first search with exact labeled-state deduplication",
+          "requests": 2,
+          "maxCrashes": 0,
+          "maxDepth": 14,
+          "maxStates": 12000,
+          "completeWithinBounds": false,
+          "stateSpaceExhausted": false,
+          "depthBoundaryStates": 0,
+          "shortestCounterexample": true,
+          "stoppedBecause": "invariant-violation",
+          "statement": "Breadth-first search found a shortest violating execution in this model.",
+          "livenessChecked": false
+        }
+      }
+    },
+    {
+      "id": "local-crash-window",
+      "label": "Crash after the effect",
+      "description": "A durable local intent survives a crash but cannot determine whether an unprotected external call already succeeded.",
+      "options": {
+        "policy": "local-key",
+        "requests": 1,
+        "maxDepth": 14,
+        "maxStates": 12000,
+        "maxCrashes": 1
+      },
+      "expectedStatus": "counterexample",
+      "result": {
+        "version": "1.0.0",
+        "options": {
+          "policy": "local-key",
+          "requests": 1,
+          "maxDepth": 14,
+          "maxStates": 12000,
+          "maxCrashes": 1
+        },
+        "policy": "local-key",
+        "label": "Durable local key",
+        "status": "counterexample",
+        "summary": {
+          "statesExplored": 10,
+          "uniqueStatesVisited": 11,
+          "transitionsExplored": 11,
+          "maxDepthReached": 6,
+          "effects": 2,
+          "traceLength": 6,
+          "traceKind": "shortest-counterexample"
+        },
+        "trace": [
+          {
+            "step": 0,
+            "actor": "system",
+            "action": "initial",
+            "description": "Duplicate deliveries share one logical operation. Local and provider stores start empty.",
+            "state": {
+              "effects": 0,
+              "externalCalls": 0,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 1,
+            "actor": "delivery-1",
+            "action": "delivery-1:reserve",
+            "description": "Atomically create a durable local intent and reserve it for this delivery.",
+            "state": {
+              "effects": 0,
+              "externalCalls": 0,
+              "crashesUsed": 0,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "calling",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "actor": "delivery-1",
+            "action": "delivery-1:apply",
+            "description": "Provider applies an external effect without a provider idempotency key. The local acknowledgement is still absent.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 0,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 3,
+            "actor": "delivery-1",
+            "action": "delivery-1:crash",
+            "description": "Crash this worker and lose its volatile progress/receipt. Durable records and external effects survive.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "crashed",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "actor": "delivery-1",
+            "action": "delivery-1:retry",
+            "description": "Restart this crashed delivery at the beginning; durable local and provider records survive.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "ready",
+                  "retries": 1
+                }
+              ]
+            }
+          },
+          {
+            "step": 5,
+            "actor": "delivery-1",
+            "action": "delivery-1:resume-intent",
+            "description": "Recover an unresolved durable intent. Local state cannot tell whether its external effect already happened.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "calling",
+                  "retries": 1
+                }
+              ]
+            }
+          },
+          {
+            "step": 6,
+            "actor": "delivery-1",
+            "action": "delivery-1:apply",
+            "description": "Provider applies an external effect without a provider idempotency key. The local acknowledgement is still absent.",
+            "state": {
+              "effects": 2,
+              "externalCalls": 2,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 1
+                }
+              ]
+            }
+          }
+        ],
+        "violations": [
+          {
+            "invariant": "at-most-one-external-effect",
+            "message": "One logical operation applied 2 external effects; the invariant permits at most one."
+          }
+        ],
+        "assumptions": [
+          "1 deliveries refer to one operation with the same payload and shared key operation-1.",
+          "Each transition is atomic; the scheduler explores every enabled interleaving without assuming fairness.",
+          "Local reservation/acknowledgement and the provider ledger are durable, linearizable stores; actors are fail-stop.",
+          "A pending local intent has one owner. Other deliveries wait, and only that owner may restart it; no lease expiry or owner takeover is modeled.",
+          "There are at most 1 total worker crashes. Each crashed delivery can restart once per crash; no independent redelivery source is modeled.",
+          "The external provider applies every call; local bookkeeping cannot roll back an external effect."
+        ],
+        "limitations": [
+          "This is a synthetic finite model, not a test of a payment API or a production service.",
+          "The invariant is at most one external effect. Eventual completion, delivery fairness, and exactly-once execution are not proved.",
+          "Network partitions, delayed in-flight calls, failed storage writes, corruption, timeouts, leases, key expiry, payload conflicts, and provider failures are not modeled.",
+          "A representative safe trace is illustrative; the verdict comes from state-space enumeration, not from that one trace.",
+          "Breadth-first search found a shortest violating execution in this model."
+        ],
+        "frontierRemaining": 2,
+        "proofScope": {
+          "invariant": "at-most-one-external-effect",
+          "definition": "effects <= 1 for the single logical operation",
+          "method": "breadth-first search with exact labeled-state deduplication",
+          "requests": 1,
+          "maxCrashes": 1,
+          "maxDepth": 14,
+          "maxStates": 12000,
+          "completeWithinBounds": false,
+          "stateSpaceExhausted": false,
+          "depthBoundaryStates": 0,
+          "shortestCounterexample": true,
+          "stoppedBecause": "invariant-violation",
+          "statement": "Breadth-first search found a shortest violating execution in this model.",
+          "livenessChecked": false
+        }
+      }
+    },
+    {
+      "id": "provider-deduplication",
+      "label": "Provider reuses the receipt",
+      "description": "The shared provider ledger recognizes a retried operation within this finite model.",
+      "options": {
+        "policy": "provider-key",
+        "requests": 2,
+        "maxDepth": 14,
+        "maxStates": 12000,
+        "maxCrashes": 1
+      },
+      "expectedStatus": "bounded-safe",
+      "result": {
+        "version": "1.0.0",
+        "options": {
+          "policy": "provider-key",
+          "requests": 2,
+          "maxDepth": 14,
+          "maxStates": 12000,
+          "maxCrashes": 1
+        },
+        "policy": "provider-key",
+        "label": "Local + provider key",
+        "status": "bounded-safe",
+        "summary": {
+          "statesExplored": 33,
+          "uniqueStatesVisited": 33,
+          "transitionsExplored": 32,
+          "maxDepthReached": 8,
+          "effects": 1,
+          "traceLength": 8,
+          "traceKind": "representative-execution"
+        },
+        "trace": [
+          {
+            "step": 0,
+            "actor": "system",
+            "action": "initial",
+            "description": "Duplicate deliveries share one logical operation. Local and provider stores start empty.",
+            "state": {
+              "effects": 0,
+              "externalCalls": 0,
+              "crashesUsed": 0,
+              "local": {
+                "status": "empty",
+                "owner": null
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "ready",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 1,
+            "actor": "delivery-1",
+            "action": "delivery-1:reserve",
+            "description": "Atomically create a durable local intent and reserve it for this delivery.",
+            "state": {
+              "effects": 0,
+              "externalCalls": 0,
+              "crashesUsed": 0,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": false
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "calling",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "actor": "delivery-1",
+            "action": "delivery-1:apply",
+            "description": "Provider atomically records operation-1 and applies its external effect. The local acknowledgement is still absent.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 0,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 3,
+            "actor": "delivery-1",
+            "action": "delivery-1:crash",
+            "description": "Crash this worker and lose its volatile progress/receipt. Durable records and external effects survive.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "crashed",
+                  "retries": 0
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "actor": "delivery-1",
+            "action": "delivery-1:retry",
+            "description": "Restart this crashed delivery at the beginning; durable local and provider records survive.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "ready",
+                  "retries": 1
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 5,
+            "actor": "delivery-1",
+            "action": "delivery-1:resume-intent",
+            "description": "Recover an unresolved durable intent. Local state cannot tell whether its external effect already happened.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 1,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "calling",
+                  "retries": 1
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 6,
+            "actor": "delivery-1",
+            "action": "delivery-1:apply",
+            "description": "Provider recognizes operation-1 and returns its existing receipt. No additional external effect is applied.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 2,
+              "crashesUsed": 1,
+              "local": {
+                "status": "pending",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "acknowledging",
+                  "retries": 1
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 7,
+            "actor": "delivery-1",
+            "action": "delivery-1:ack",
+            "description": "Durably mark the local operation complete and finish this delivery.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 2,
+              "crashesUsed": 1,
+              "local": {
+                "status": "done",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "done",
+                  "retries": 1
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "ready",
+                  "retries": 0
+                }
+              ]
+            }
+          },
+          {
+            "step": 8,
+            "actor": "delivery-2",
+            "action": "delivery-2:observe-complete",
+            "description": "Read the durable local acknowledgement; finish without calling the provider.",
+            "state": {
+              "effects": 1,
+              "externalCalls": 2,
+              "crashesUsed": 1,
+              "local": {
+                "status": "done",
+                "owner": "delivery-1"
+              },
+              "provider": {
+                "key": "operation-1",
+                "applied": true
+              },
+              "actors": [
+                {
+                  "id": "delivery-1",
+                  "pc": "done",
+                  "retries": 1
+                },
+                {
+                  "id": "delivery-2",
+                  "pc": "done",
+                  "retries": 0
+                }
+              ]
+            }
+          }
+        ],
+        "violations": [],
+        "assumptions": [
+          "2 deliveries refer to one operation with the same payload and shared key operation-1.",
+          "Each transition is atomic; the scheduler explores every enabled interleaving without assuming fairness.",
+          "Local reservation/acknowledgement and the provider ledger are durable, linearizable stores; actors are fail-stop.",
+          "A pending local intent has one owner. Other deliveries wait, and only that owner may restart it; no lease expiry or owner takeover is modeled.",
+          "There are at most 1 total worker crashes. Each crashed delivery can restart once per crash; no independent redelivery source is modeled.",
+          "The provider atomically deduplicates and applies the effect for one shared key, retaining the record for the whole modeled execution."
+        ],
+        "limitations": [
+          "This is a synthetic finite model, not a test of a payment API or a production service.",
+          "The invariant is at most one external effect. Eventual completion, delivery fairness, and exactly-once execution are not proved.",
+          "Network partitions, delayed in-flight calls, failed storage writes, corruption, timeouts, leases, key expiry, payload conflicts, and provider failures are not modeled.",
+          "A representative safe trace is illustrative; the verdict comes from state-space enumeration, not from that one trace.",
+          "All reachable states of this finite model were checked under the declared delivery and crash bounds."
+        ],
+        "frontierRemaining": 0,
+        "proofScope": {
+          "invariant": "at-most-one-external-effect",
+          "definition": "effects <= 1 for the single logical operation",
+          "method": "breadth-first search with exact labeled-state deduplication",
+          "requests": 2,
+          "maxCrashes": 1,
+          "maxDepth": 14,
+          "maxStates": 12000,
+          "completeWithinBounds": true,
+          "stateSpaceExhausted": true,
+          "depthBoundaryStates": 0,
+          "shortestCounterexample": false,
+          "stoppedBecause": "model-exhausted",
+          "statement": "All reachable states of this finite model were checked under the declared delivery and crash bounds.",
+          "livenessChecked": false
+        }
+      }
+    }
+  ]
+}

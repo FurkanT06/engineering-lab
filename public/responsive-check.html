@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Engineering Lab · Responsive QA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: #edf1ed; color: #17313c; font: 14px/1.6 system-ui, sans-serif; }
+    header { max-width: 1182px; margin-bottom: 20px; }
+    h1 { margin: 0 0 7px; font-size: 21px; }
+    p { margin: 0; color: #63756b; }
+    .viewports { display: flex; align-items: flex-start; gap: 24px; width: max-content; }
+    section { flex: none; }
+    h2 { margin: 0 0 9px; font-size: 13px; font-weight: 600; }
+    iframe { display: block; border: 0; height: 1000px; background: white; box-shadow: 0 0 0 1px #cdd9cf, 0 4px 16px #17313c0a; }
+    .phone { width: 390px; }
+    .tablet { width: 768px; }
+    a { color: #1c7566; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Responsive rendering helper</h1>
+    <p>Fixed-width, same-origin workbench viewports. Scroll each frame independently and use its navigation to inspect other workspaces. <a href="/">Open the full workbench</a>.</p>
+  </header>
+  <div class="viewports">
+    <section aria-labelledby="phone-title"><h2 id="phone-title">390 px viewport</h2><iframe class="phone" src="/#splittrace" title="SplitTrace at a 390-pixel viewport" width="390" height="1000"></iframe></section>
+    <section aria-labelledby="tablet-title"><h2 id="tablet-title">768 px viewport</h2><iframe class="tablet" src="/#splittrace" title="SplitTrace at a 768-pixel viewport" width="768" height="1000"></iframe></section>
+  </div>
+</body>
+</html>

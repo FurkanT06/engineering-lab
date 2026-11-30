@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.generated/
+.sites-runtime/
+.openai/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
