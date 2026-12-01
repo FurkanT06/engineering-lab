@@ -112,7 +112,20 @@ The [workflow](../../.github/workflows/matchledger.yml) builds and checks Java 2
 
 Action versions are pinned to exact commits. Workflow permissions are read-only, checkout does not persist credentials, and the project requires no secrets. Code/build changes trigger it; documentation-only evidence updates do not need to rerun the language suites.
 
-Remote execution evidence will be appended after the first published source run. Until that result is present, this section describes the configured workflow and does not claim that it passed.
+### Observed remote result: passed
+
+[MatchLedger run 46573720585](https://github.com/FurkanT06/engineering-lab/actions/runs/46573720585) completed successfully for source commit [`f49bf8dc20de178aff282996a37245c57e58650a`](https://github.com/FurkanT06/engineering-lab/commit/f49bf8dc20de178aff282996a37245c57e58650a) on November 30, 2026 (America/New_York). Both matrix jobs passed their build, language/integration suites, real crash demo, native measurement smoke path, durable HTTP measurement smoke path, and artifact upload.
+
+| Job | Observed runtime | Result |
+| --- | --- | --- |
+| Java 21 / C++20 / Python 3.11 | CPython 3.11.18, Eclipse Temurin 21.0.13+2 | Passed |
+| Java 21 / C++20 / Python 3.12 | CPython 3.12.16, Eclipse Temurin 21.0.13+2 | Passed, including ASan/UBSan with leak detection enabled |
+
+The 3.12 log records `python scripts/check.py --sanitizers`, the instrumented native unit binary, the instrumented 1,000-command differential run, and successful completion. Its default environment enables `detect_leaks=1`; the local tracing-host exception was not used in CI. This resolves the local leak-check limitation for the tested CI workloads without asserting that every possible execution is leak-free.
+
+[Machine-readable evidence](evidence/github-actions.json) records the exact head, job/step conclusions, selected log lines, runtime observations, artifact digests and expiry dates. The workflow preserves two artifacts, one per Python version, with a 14-day retention setting. The larger baseline measurements remain committed in this repository.
+
+The pre-existing [Engineering checks](https://github.com/FurkanT06/engineering-lab/actions/runs/46573720714) and [KnownThen checks](https://github.com/FurkanT06/engineering-lab/actions/runs/46573721035) also passed on that source commit. This evidence update changes documentation only; the tested source fingerprint above remains unchanged.
 
 ## Practical limits
 
