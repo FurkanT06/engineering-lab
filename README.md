@@ -1,6 +1,14 @@
 # Engineering Lab
 
-Three inspectable portfolio tools for data integrity, historical reconstruction, and reliability analysis.
+Four inspectable portfolio tools for matching and persistence, data integrity, historical reconstruction, and reliability analysis.
+
+## MatchLedger · Java 21 / C++20 / Python
+
+[**Open the MatchLedger project →**](matchledger/README.md)
+
+MatchLedger is a bounded durable matching service with a Java HTTP gateway, an original C++ price/time engine and synced command journal, and an independent Python reference model. It makes idempotent retries, queue limits, deadline uncertainty, crash recovery, and honest performance measurements directly inspectable.
+
+Start with the [actual crash/recovery demo](matchledger/scripts/demo.py), [verification evidence](matchledger/docs/VERIFICATION.md), [eight-repository source review](matchledger/docs/SOURCE_REVIEW.md), and [interview guide](matchledger/docs/INTERVIEW_GUIDE.md). It is a separate local Java/native service; the Node/Worker application below does not host it.
 
 ## KnownThen · Python / SQL / FastAPI
 

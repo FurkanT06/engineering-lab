@@ -1,0 +1,12 @@
+build/
+data/
+.venv/
+__pycache__/
+*.pyc
+*.journal
+*.wal
+benchmark-local.json
+benchmark-local.md
+benchmark-ci.json
+benchmark-ci.md
+failure-local.json
